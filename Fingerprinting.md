@@ -14,8 +14,13 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 
 ## Version 1
 
-* Requires a tree that resembles JSON output v2
 * In general, all relevant tokens are collected into an array, and then a hash of all is computed using SHA-1
+* Nodes in the AST are traversed top-down
+* Node type is written first, in Postgres source convention (e.g. `A_Const`)
+* Then, in normal cases, going by alphabetic order of the field names, each field's value is written as a string token into the result array for hashing
+  * nil values are not written
+  * 0 is written as "0" (like any integer is)
+  * Enums are written as their integer values
 * `List` nodes (including a simple array that contains nodes)
   * If parent field name is `targetList`, `cols` or `rexpr`:
     * Fingerprint each node, and store the resulting tokens in an array
