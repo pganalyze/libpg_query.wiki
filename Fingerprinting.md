@@ -8,10 +8,10 @@ It is inspired by what Postgres' `pg_stat_statements` extension does in order to
 
 Different from `pg_stat_statements`, we generate the fingerprint based on the raw parsetree, instead of the post-analysis parsetree. This means that we treat a query that is run on master and slave as the same, even if the relation OIDs are different (`pg_stat_statements` would see different relation oids as different queries).
 
-## Mechanism (Version 0, deprecated)
+## Version 0 (Ruby only, deprecated)
 
 This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable and not advised for future usage.
 
-## Mechanism (Version 1)
+## Version 1
 
 ...
