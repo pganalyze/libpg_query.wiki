@@ -21,6 +21,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
   * nil values are not written
   * 0 is written as "0" (like any integer is)
   * Enums are written as their integer values
+  * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
 * `List` nodes (including a simple array that contains nodes)
   * If parent field name is `targetList`, `cols` or `rexpr`:
     * Fingerprint each node, and store the resulting tokens in an array
