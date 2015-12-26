@@ -16,10 +16,14 @@ Used by `pg_query` since inception, and used my almost (?) all other libraries a
 
 ### Version 2 (Currently being tested)
 
-Used by `pg_query.go` and is developed with its native structs (read from JSON) in mind.
+This newer version is designed to match the Postgres source itself more closely, and enable automatic generation for newer PostgreSQL versions that are released. Any future format changes are focused on V2 or later.
+
+Used by `pg_query.go` and is developed with its native structs in mind.
 
 * Generated based on the given Postgres headers, source files outside tree (much easier to upgrade)
 * Outputs all node names as they are called in Postgres source (e.g. "A_Const")
 * Outputs value nodes as nodes of that type (e.g. ```{"Float": {"str": "51.1992411"}}```)
 * Outputs node lists as JSON arrays (`[{"Node": ...}, {"Node": ...}]`)
 * Outputs integer/OID lists as `IntList`/`OidList` nodes (`[{"IntList": {"items": [1, 2, ...]}}]`)
+
+In order to get V2 output you need to call `make` like `make JSON_OUTPUT_V2=1`.
