@@ -14,4 +14,19 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 
 ## Version 1
 
-...
+* Requires a tree that resembles JSON output v2
+* In general, all relevant tokens are collected into an array, and then a hash of all is computed using SHA-1
+* `List` nodes (including a simple array that contains nodes)
+  * If parent field name is `targetList`, `cols` or `rexpr`:
+    * Fingerprint each node, and store the resulting tokens in an array
+    * Ignore duplicate nodes (based on equivalent fingerprint tokens)
+    * Sort nodes by its tokens (simple string comparison)
+    * Write sorted tokens into the result hash
+  * Otherwise just fingerprint each node in original order
+* Node types to be ignored
+  * `A_Const`
+  * `Alias`
+  * `Paramref`
+* Attributes to be ignored
+  * `location` (for all nodes)
+  * `ResTarget.name` (if parent field name is `targetList`)
