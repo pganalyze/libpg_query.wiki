@@ -16,6 +16,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 
 * In general, all relevant tokens are collected into an array, and then a hash of all is computed using SHA-1
 * Nodes in the AST are traversed top-down
+* All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
 * Node type is written first, in Postgres source convention (e.g. `A_Const`)
 * Then, in normal cases, going by alphabetic order of the field names, each field's value is written as a string token into the result array for hashing
   * nil values are not written
