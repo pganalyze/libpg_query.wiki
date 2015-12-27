@@ -23,23 +23,25 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * nil values
     * 0 values for integers/enums
     * false values for booleans
+    * empty lists
   * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as a string:
     * "true" for booleans that are true
     * "123" for integer values
     * Enums are written as their integer values
     * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
-* `List` nodes (including a simple array that contains nodes)
-  * If parent field name is `targetList`, `cols` or `rexpr`:
-    * Fingerprint each node, and store the resulting tokens in an array
-    * Ignore duplicate nodes (based on equivalent fingerprint tokens)
-    * Sort nodes by its tokens (simple string comparison)
-    * Write sorted tokens into the result hash
-  * Otherwise just fingerprint each node in original order
-* Node types to be ignored
-  * `A_Const`
-  * `Alias`
-  * `Paramref`
-* Attributes to be ignored
-  * `location` (for all nodes)
-  * `ResTarget.name` (if parent field name is `targetList`)
-  * `DeallocateStmt.name`
+* Special cases
+  * `List` nodes (including a simple array that contains nodes)
+    * If parent field name is `targetList`, `cols` or `rexpr`:
+      * Fingerprint each node, and store the resulting tokens in an array
+      * Ignore duplicate nodes (based on equivalent fingerprint tokens)
+      * Sort nodes by its tokens (simple string comparison)
+      * Write sorted tokens into the result hash
+    * Otherwise just fingerprint each node in original order
+  * Node types to be ignored
+    * `A_Const`
+    * `Alias`
+    * `Paramref`
+  * Attributes to be ignored
+    * `location` (for all nodes)
+    * `ResTarget.name` (if parent field name is `targetList`)
+    * `DeallocateStmt.name`
