@@ -19,9 +19,9 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 * All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
 * Node type is written first, in Postgres source convention (e.g. `A_Const`)
 * Then, in normal cases, going by alphabetic order of the field names:
-  * In some cases, the field is not written at all (mostly to increase the chance of hashes working across major Postgres versions):
+  * In some cases, to ease major version upgrades, the field is not written at all:
     * nil values
-    * 0 values for integers/enums
+    * 0 values for integers/enums/byte
     * false values for booleans
     * empty lists
   * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as a string:
