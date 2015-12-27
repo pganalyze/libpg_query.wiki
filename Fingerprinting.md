@@ -18,11 +18,16 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 * Nodes in the AST are traversed top-down
 * All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
 * Node type is written first, in Postgres source convention (e.g. `A_Const`)
-* Then, in normal cases, going by alphabetic order of the field names, each field's value is written as a string token into the result array for hashing
-  * nil values are not written
-  * 0 is written as "0" (like any integer is)
-  * Enums are written as their integer values
-  * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
+* Then, in normal cases, going by alphabetic order of the field names:
+  * In some cases, the field is not written at all (mostly to increase the chance of hashes working across major Postgres versions):
+    * nil values
+    * 0 values for integers/enums
+    * false values for booleans
+  * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as a string:
+    * "true" for booleans that are true
+    * "123" for integer values
+    * Enums are written as their integer values
+    * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
 * `List` nodes (including a simple array that contains nodes)
   * If parent field name is `targetList`, `cols` or `rexpr`:
     * Fingerprint each node, and store the resulting tokens in an array
