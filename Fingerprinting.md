@@ -31,7 +31,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
 * Special cases
   * `List` nodes (including a simple array that contains nodes)
-    * If parent field name is `targetList`, `cols` or `rexpr`:
+    * If parent field name is `fromClause`, `targetList`, `cols` or `rexpr`:
       * Fingerprint each node, and store the resulting tokens in an array
       * Ignore duplicate nodes (based on equivalent fingerprint tokens)
       * Sort nodes by its tokens (simple string comparison)
