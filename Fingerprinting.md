@@ -24,6 +24,8 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * 0 values for integers/enums/byte
     * false values for booleans
     * empty lists
+    * empty strings
+  * Note that an ignored node could cause an otherwise populated value (or list) to be empty - the same rule as above needs to be applied and the field name must not be written
   * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as a string:
     * "true" for booleans that are true
     * "123" for integer values
