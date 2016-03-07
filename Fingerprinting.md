@@ -12,7 +12,7 @@ Different from `pg_stat_statements`, we generate the fingerprint based on the ra
 
 This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable and not advised for future usage.
 
-## Version 1
+## Version 1 (based on PostgreSQL 9.5)
 
 * In general, all relevant tokens are collected into an array, and then a hash of all is computed using SHA-1
 * Nodes in the AST are traversed top-down
@@ -21,7 +21,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 * Then, in normal cases, going by alphabetic order of the field names:
   * In some cases, the field is not written at all:
     * nil values
-    * 0 values for integers/enums/byte
+    * 0 value for integer/byte values
     * false values for booleans
     * empty lists
     * empty strings
@@ -30,6 +30,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * Value nodes will be output with their type and fields, e.g. a Float would be `["Float", "str", "0.5"]` (not just `"0.5"`)
     * "true" for booleans that are true
     * "123" for integer values
+    * "0" for an enum value
     * Enums are written as their integer values
     * Node values are traversed immediately (so their tokens go first, fields that follow go afterwards)
 * Special cases
