@@ -46,6 +46,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * `Alias`
     * `Paramref`
     * `SetToDefault`
+    * Value nodes of type `IntList`, `OidList` or `Null`
   * Attributes to be ignored
     * `location` (for all nodes)
     * `ResTarget.name` (if parent field name is `targetList`)
