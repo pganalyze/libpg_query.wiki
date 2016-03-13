@@ -54,3 +54,5 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
     * `PrepareStmt.name`
     * `ExecuteStmt.name`
     * `DeallocateStmt.name`
+    * `TransactionStmt.options`
+    * `TransactionStmt.gid`
