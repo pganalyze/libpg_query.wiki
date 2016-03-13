@@ -14,6 +14,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 
 ## Version 1 (based on PostgreSQL 9.5)
 
+* V1 Fingerprints are represented as `0x01` + SHA-1 sum, total size in bytes is 21, although fingerprints are usually returned as null-terminated hexstrings (43 bytes)
 * In general, all relevant tokens are collected into an array, and then a hash of all is computed using SHA-1
 * Nodes in the AST are traversed top-down
 * All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
