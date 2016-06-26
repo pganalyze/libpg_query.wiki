@@ -60,6 +60,6 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
 ## Version 1.1 (based on PostgreSQL 9.5)
 
 * **Attributes to be ignored:** `ResTarget.name` only applies to `SelectStmt` parent nodes (if parent field name is `targetList`)
-  - This is a problem with `UpdateStmt` in particular, where the name is significant
+  - In version 1 this was a problem with `UpdateStmt` in particular, where the name is significant
 
 This version retains the `0x01` prefix of version 1 due to it being a minor change only.
