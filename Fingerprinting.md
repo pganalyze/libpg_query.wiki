@@ -77,3 +77,5 @@ This version retains the `0x01` prefix of version 1 due to it being a minor chan
 
 * **Attributes to be ignored:**
   * `RangeVar.relname` (if node also has `RangeVar.relpersistence = "t"`)
+
+This version retains the `0x01` prefix of version 1 due to it being a minor change only.
