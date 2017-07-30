@@ -63,3 +63,12 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
   - In version 1 this was a problem with `UpdateStmt` in particular, where the name is significant
 
 This version retains the `0x01` prefix of version 1 due to it being a minor change only.
+
+## Version 1.2 (based on PostgreSQL 9.5)
+
+* **Attributes to be ignored:**
+  * `DeclareCursorStmt.portalname`
+  * `FetchStmt.portalname`
+  * `ClosePortalStmt.portalname`
+
+This version retains the `0x01` prefix of version 1 due to it being a minor change only.
