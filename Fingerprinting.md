@@ -81,3 +81,10 @@ This version retains the `0x01` prefix of version 1 due to it being a minor chan
   * Follow same logic described for fromClause/targetList/cols/rexpr
 
 This version retains the `0x01` prefix of version 1 due to it being a minor change only.
+
+## Version 2.0 (based on PostgreSQL 10)
+
+* Same fingerprinting rules as 1.3, but in addition:
+* **Attributes to be ignored:**
+  * `RawStmt.stmt_len`
+  * `RawStmt.stmt_location`
