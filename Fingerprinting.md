@@ -6,7 +6,7 @@ The goal of fingerprinting is to allow you to identify similar queries that are 
 
 It is inspired by what Postgres' `pg_stat_statements` extension does in order to generate a `queryid` that is used to group similar queries together for statistics purposes.
 
-Different from `pg_stat_statements`, we generate the fingerprint based on the raw parsetree, instead of the post-analysis parsetree. This means that we treat a query that is run on primary and secondary servers as the same, even if the relation OIDs are different (`pg_stat_statements` would see different relation oids as different queries).
+Different from `pg_stat_statements`, we generate the fingerprint based on the raw parsetree, instead of the post-analysis parsetree. This means that we treat a query that is run on different servers as the same, even if the relation OIDs are different (`pg_stat_statements` would see different relation oids as different queries).
 
 ## Version 0 (Ruby only, deprecated)
 
