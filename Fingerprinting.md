@@ -88,3 +88,11 @@ This version retains the `0x01` prefix of version 1 due to it being a minor chan
 * **Attributes to be ignored:**
   * `RawStmt.stmt_len`
   * `RawStmt.stmt_location`
+
+## Version 3.0 (based on PostgreSQL 12)
+
+(work in progress - to be confirmed once https://github.com/lfittl/libpg_query/pull/67 is merged)
+
+* Same fingerprinting rules as 2.0, but in addition:
+* **Attributes to be ignored:**
+  * `TransactionStmt.savepoint_name`
