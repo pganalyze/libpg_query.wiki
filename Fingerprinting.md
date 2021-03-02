@@ -138,7 +138,7 @@ When the text below refers to a "Node", it references the C level struct in the 
     * `Paramref`
     * `SetToDefault`
     * Value nodes of type `IntList`, `OidList` or `Null`
-    * `TypeCast`, if the `arg` is a node of type `A_Const` or `Paramref`
+    * 🆕 `TypeCast`, if the `arg` is a node of type `A_Const` or `Paramref`
   * Attributes to be ignored
     * `location`, for all nodes
     * `ResTarget.name`, if parent field name is `targetList`
