@@ -89,10 +89,68 @@ This version retains the `0x01` prefix of version 1 due to it being a minor chan
   * `RawStmt.stmt_len`
   * `RawStmt.stmt_location`
 
-## Version 3.0 (based on PostgreSQL 12)
+## Version 3.0 (based on PostgreSQL 13)
 
-(work in progress - to be confirmed once https://github.com/lfittl/libpg_query/pull/67 is merged)
+⚠️⚠️ Work in progress, not yet stable ⚠️⚠️
 
-* Same fingerprinting rules as 2.0, but in addition:
-* **Attributes to be ignored:**
-  * `TransactionStmt.savepoint_name`
+Please note that whilst version 3.0 is inspired by prior versions, the complete (updated) fingerprinting rules are repeated for this version. When implementing based on the new Protobuf parse tree format in libpg_query, take care of field names - they need to match Postgres source, which is represented in the Protobuf descriptor's `json_name` field names - the Protobuf field names themselves are often subtly different in terms of capitalization.
+
+When the text below refers to a "Node", it references the C level struct in the Postgres parse tree. In the libpg_query JSON format this is represented as a JSON object, and in the libpg_query Protobuf format this is represented as a message.
+
+* 🆕 V3 Fingerprints are represented as a 64 bit (8 byte) integer, commonly shown as a 16 character hex value when displayed
+* 🆕 V3 Fingerprints are based on the [xxHash64 hash function](https://github.com/Cyan4973/xxHash), with the number `3` provided as a seed
+* Nodes in the parse tree are traversed top-down
+* All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
+* For each node, field names are handled in alphabetic order:
+  * In some cases, the field is not written at all:
+    * nil values
+    * 0 value for integer/byte values
+    * false values for booleans
+    * empty lists
+    * empty strings
+  * Note that an ignored node could cause an otherwise populated value (or list) to be empty - the same rule as above needs to be applied and the field name must not be written
+  * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as one or more strings:
+    * Value nodes will be output with their type and fields, e.g. a Float would be `["Float", "str", "0.5"]` (not just `"0.5"`)
+    * "true" for booleans that are true
+    * "123" for integer values
+    * "ENUM_VALUE" for an enum value (as they show in the Postgres source)
+    * Node values are traversed immediately (so the child struct goes first, fields that follow in the parent go afterwards)
+* Special cases
+  * 🆕 `Node` generic node type
+    * Output the actual node type (as represented in the Postgres source or libpg_query JSON output), before handling other fields
+  * 🆕 `List` node (note the JSON format often represents these as simple arrays)
+    * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or `args`:
+      * Fingerprint each node (using the hash function), and store the resulting hash in an array
+      * Ignore duplicate nodes (based on equivalent hashes)
+      * Sort hash values (ascending by their integer value)
+      * ❓ Write hash values (as string representation of the integer) -- TODO: Should we keep adding the original tokens here to the hash (like in v2, better for debugging - with some extra calculation effort)
+    * Otherwise just traverse each node in original order (and add fields continuously to the hash, instead of doing intermittent results)
+    * Note that empty lists (which may especially be caused by ignored node types), result in the field not being written at all
+  * 🆕 `RangeVar` node
+    * `relname`: Ignore two or more subsequent digits (\d{2,}) and remove them from the string before writing (motivation: group most time-partitioned tables together)
+  * 🆕 `A_Expr` node
+    * If kind is `AEXPR_OP_ANY`, write `AEXPR_OP` kind instead
+    * If kind is `AEXPR_IN`, write `AEXPR_OP` kind instead
+  * Node types to be ignored
+    * `A_Const`
+    * `Alias`
+    * `Paramref`
+    * `SetToDefault`
+    * Value nodes of type `IntList`, `OidList` or `Null`
+    * `TypeCast`, if the `arg` is a node of type `A_Const` or `Paramref`
+  * Attributes to be ignored
+    * `location`, for all nodes
+    * `ResTarget.name`, if parent field name is `targetList`
+    * `PrepareStmt.name`
+    * `ExecuteStmt.name`
+    * `DeallocateStmt.name`
+    * `TransactionStmt.options`
+    * `TransactionStmt.gid`
+    * `RangeVar.relname`, if node also has `RangeVar.relpersistence = "t"`
+    * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
+    * `DeclareCursorStmt.portalname`
+    * `FetchStmt.portalname`
+    * `ClosePortalStmt.portalname`
+    * `RawStmt.stmt_len`
+    * `RawStmt.stmt_location`
+    * 🆕 `TransactionStmt.savepoint_name`
