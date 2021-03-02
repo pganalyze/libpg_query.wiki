@@ -125,7 +125,6 @@ When the text below refers to a "Node", it references the C level struct in the 
       * Sort hash values (ascending by their integer value)
       * ❓ Write hash values (as string representation of the integer) -- TODO: Should we keep adding the original tokens here to the hash (like in v2, better for debugging - with some extra calculation effort)
     * Otherwise just traverse each node in original order (and add fields continuously to the hash, instead of doing intermittent results)
-    * Note that empty lists (which may especially be caused by ignored node types), result in the field not being written at all
   * 🆕 `RangeVar` node
     * `relname`: Ignore two or more subsequent digits (\d{2,}) and remove them from the string before writing (motivation: group most time-partitioned tables together)
   * 🆕 `A_Expr` node
