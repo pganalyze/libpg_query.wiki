@@ -109,7 +109,7 @@ When the text below refers to a "Node", it references the C level struct in the 
     * empty lists
     * empty strings
   * Note that an ignored node could cause an otherwise populated value (or list) to be empty - the same rule as above needs to be applied and the field name must not be written
-  * Otherwise, first the field name is written (as it appears in the Postgres source in `underscore_notation`), followed by the field's value as one or more strings:
+  * Otherwise, first the field name is written (as it appears in the Postgres source), followed by the field's value as one or more strings:
     * Value nodes will be output with their type and fields, e.g. a Float would be `["Float", "str", "0.5"]` (not just `"0.5"`)
     * "true" for booleans that are true
     * "123" for integer values
