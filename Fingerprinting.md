@@ -120,11 +120,11 @@ When the text below refers to a "Node", it references the C level struct in the 
     * Output the actual node type (as represented in the Postgres source or libpg_query JSON output), before handling other fields
   * 🆕 `List` node (note the JSON format often represents these as simple arrays)
     * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or `args`:
-      * Fingerprint each node (using the hash function), and store the resulting hash in an array
-      * Ignore duplicate nodes (based on equivalent hashes)
-      * Sort hash values (ascending by their integer value)
-      * ❓ Write hash values (as string representation of the integer) -- TODO: Should we keep adding the original tokens here to the hash (like in v2, better for debugging - with some extra calculation effort)
-    * Otherwise just traverse each node in original order (and add fields continuously to the hash, instead of doing intermittent results)
+      * Fingerprint each node, and store the resulting tokens, together with each node's hash value in an array
+      * Ignore duplicate nodes (based on the node hash value being equivalent)
+      * Sort the overall array by each node's hash value (ascending)
+      * Write sorted tokens into the result hash
+    * Otherwise just traverse each node in original order (and add fields continuously to the hash)
   * 🆕 `RangeVar` node
     * `relname`: Ignore two or more subsequent digits (\d{2,}) and remove them from the string before writing (motivation: group most time-partitioned tables together)
   * 🆕 `A_Expr` node
