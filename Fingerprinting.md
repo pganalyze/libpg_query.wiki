@@ -126,7 +126,9 @@ When the text below refers to a "Node", it references the C level struct in the 
       * Write sorted tokens into the result hash
     * Otherwise just traverse each node in original order (and add fields continuously to the hash)
   * 🆕 `RangeVar` node
-    * `relname`: Ignore two or more subsequent digits (\d{2,}) and remove them from the string before writing (motivation: group most time-partitioned tables together)
+    * `relname`:
+      * Ignore completely if node has `RangeVar.relpersistence = "t"`
+      * Otherwise, remove any two or more subsequent digits (s/\d{2,}//g) and write out the resulting value
   * 🆕 `A_Expr` node
     * If kind is `AEXPR_OP_ANY`, write `AEXPR_OP` kind instead
     * If kind is `AEXPR_IN`, write `AEXPR_OP` kind instead
@@ -145,7 +147,6 @@ When the text below refers to a "Node", it references the C level struct in the 
     * `DeallocateStmt.name`
     * `TransactionStmt.options`
     * `TransactionStmt.gid`
-    * `RangeVar.relname`, if node also has `RangeVar.relpersistence = "t"`
     * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
     * `DeclareCursorStmt.portalname`
     * `FetchStmt.portalname`
