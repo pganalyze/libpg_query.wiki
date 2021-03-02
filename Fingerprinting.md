@@ -117,18 +117,18 @@ When the text below refers to a "Node", it references the C level struct in the 
     * Node values are traversed immediately (so the child struct goes first, fields that follow in the parent go afterwards)
 * Special cases
   * 🆕 `Node` generic node type
-    * Output the actual node type (as represented in the Postgres source or libpg_query JSON output), before handling other fields
+    * Output the actual node type name (as represented in the Postgres source or libpg_query JSON output, e.g. `SelectStmt`), before handling other fields
   * 🆕 `List` node (note the JSON format often represents these as simple arrays)
-    * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or `args`:
+    * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or 🆕 `args`:
       * Fingerprint each node, and store the resulting tokens, together with each node's hash value in an array
       * Ignore duplicate nodes (based on the node hash value being equivalent)
       * Sort the overall array by each node's hash value (ascending)
       * Write sorted tokens into the result hash
     * Otherwise just traverse each node in original order (and add fields continuously to the hash)
-  * 🆕 `RangeVar` node
+  * `RangeVar` node
     * `relname`:
       * Ignore completely if node has `RangeVar.relpersistence = "t"`
-      * Otherwise, remove any two or more subsequent digits (s/\d{2,}//g) and write out the resulting value
+      * 🆕 Otherwise, remove any two or more subsequent digits (`s/\d{2,}//g`) and write out the resulting value
   * 🆕 `A_Expr` node
     * If kind is `AEXPR_OP_ANY`, write `AEXPR_OP` kind instead
     * If kind is `AEXPR_IN`, write `AEXPR_OP` kind instead
