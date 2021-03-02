@@ -113,7 +113,7 @@ When the text below refers to a "Node", it references the C level struct in the 
     * Value nodes will be output with their type and fields, e.g. a Float would be `["Float", "str", "0.5"]` (not just `"0.5"`)
     * "true" for booleans that are true
     * "123" for integer values
-    * "ENUM_VALUE" for an enum value (as they show in the Postgres source)
+    * 🆕 "ENUM_VALUE" for an enum value (as they show in the Postgres source)
     * Node values are traversed immediately (so the child struct goes first, fields that follow in the parent go afterwards)
 * Special cases
   * 🆕 `Node` generic node type
