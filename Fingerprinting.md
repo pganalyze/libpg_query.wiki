@@ -143,15 +143,15 @@ When the text below refers to a "Node", it references the C level struct in the 
   * Attributes to be ignored
     * `location`, for all nodes
     * `ResTarget.name`, if parent field name is `targetList`
+    * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
     * `PrepareStmt.name`
     * `ExecuteStmt.name`
     * `DeallocateStmt.name`
     * `TransactionStmt.options`
     * `TransactionStmt.gid`
-    * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
+    * 🆕 `TransactionStmt.savepoint_name`
     * `DeclareCursorStmt.portalname`
     * `FetchStmt.portalname`
     * `ClosePortalStmt.portalname`
     * `RawStmt.stmt_len`
     * `RawStmt.stmt_location`
-    * 🆕 `TransactionStmt.savepoint_name`
