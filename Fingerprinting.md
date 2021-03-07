@@ -45,7 +45,7 @@ This is what `pg_query` (Ruby) used to do for fingerprinting. Its not portable a
   * Node types to be ignored
     * `A_Const`
     * `Alias`
-    * `Paramref`
+    * `ParamRef`
     * `SetToDefault`
     * Value nodes of type `IntList`, `OidList` or `Null`
   * Attributes to be ignored
@@ -136,10 +136,10 @@ When the text below refers to a "Node", it references the C level struct in the 
   * Node types to be ignored
     * `A_Const`
     * `Alias`
-    * `Paramref`
+    * `ParamRef`
     * `SetToDefault`
     * Value nodes of type `IntList`, `OidList` or `Null`
-    * 🆕 `TypeCast`, if the `arg` is a node of type `A_Const` or `Paramref`
+    * 🆕 `TypeCast`, if the `arg` is a node of type `A_Const` or `ParamRef`
   * Attributes to be ignored
     * `location`, for all nodes
     * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
