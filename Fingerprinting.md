@@ -100,7 +100,7 @@ When the text below refers to a "Node", it references the C level struct in the 
 * 🆕 V3 Fingerprints are represented as a 64 bit (8 byte) integer, commonly shown as a 16 character hex value when displayed
 * 🆕 V3 Fingerprints are based on the [xxHash64 hash function](https://github.com/Cyan4973/xxHash), with the number `3` provided as a seed
 * Nodes in the parse tree are traversed top-down
-* 🆕 Ignore any nodes more than 100 nodes deep (start counting depth with 0 at the top level, incrementing by 1 when going into a child node through a field - subsequent fields on a node do not increment the depth counter, nor do other nodes at the same level, e.g. in a list)
+* 🆕 Ignore any nodes more than 100 nodes deep (start counting depth with 0 at the top level, incrementing by 1 when going into a child node through a field - subsequent fields on a node do not increment the depth counter, nor do other nodes at the same level, e.g. in a list - if depth >= 100, ignore that node and any child nodes)
 * All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
 * For each node, field names are handled in alphabetic order:
   * In some cases, the field is not written at all:
