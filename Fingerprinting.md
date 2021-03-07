@@ -142,7 +142,6 @@ When the text below refers to a "Node", it references the C level struct in the 
     * 🆕 `TypeCast`, if the `arg` is a node of type `A_Const` or `Paramref`
   * Attributes to be ignored
     * `location`, for all nodes
-    * `ResTarget.name`, if parent field name is `targetList`
     * `ResTarget.name`, if parent node is a `SelectStmt` and parent field name is `targetList`
     * `PrepareStmt.name`
     * `ExecuteStmt.name`
