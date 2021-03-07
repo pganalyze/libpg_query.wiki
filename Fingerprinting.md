@@ -121,9 +121,9 @@ When the text below refers to a "Node", it references the C level struct in the 
     * Output the actual node type name (as represented in the Postgres source or libpg_query JSON output, e.g. `SelectStmt`), before handling other fields
   * 🆕 `List` node (note the JSON format often represents these as simple arrays)
     * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or 🆕 `args`:
-      * Fingerprint each node, and store the resulting tokens, together with each node's hash value in an array
-      * Ignore duplicate nodes (based on the node hash value being equivalent)
-      * Sort the overall array by each node's hash value (ascending)
+      * Fingerprint each node, and store the resulting tokens, 🆕 together with each node's hash value in an array
+      * 🆕 Ignore duplicate nodes (based on the node hash value being equivalent)
+      * 🆕 Sort the overall array by each node's hash value (ascending)
       * Write sorted tokens into the result hash
     * Otherwise just traverse each node in original order (and add fields continuously to the hash)
   * `RangeVar` node
