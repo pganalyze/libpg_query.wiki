@@ -118,7 +118,7 @@ When the text below refers to a "Node", it references the C level struct in the 
     * Node values are traversed immediately (so the child struct goes first, fields that follow in the parent go afterwards)
 * Special cases
   * 🆕 `Node` generic node type
-    * Output the actual node type name (as represented in the Postgres source or libpg_query JSON output, e.g. `SelectStmt`), before handling other fields
+    * Output the actual node type name (as represented in the Postgres source or libpg_query JSON output, e.g. `SelectStmt`), before handling other fields -- except, if the node type is `List`, in that case do not output the node type name
   * 🆕 `List` node (note the JSON format often represents these as simple arrays)
     * If parent field name is `fromClause`, `targetList`, `cols`, `rexpr`, `valuesLists` or 🆕 `args`:
       * Fingerprint each node, and store the resulting tokens, 🆕 together with each node's hash value in an array
