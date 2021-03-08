@@ -98,7 +98,7 @@ Please note that whilst version 3.0 is inspired by prior versions, the complete 
 When the text below refers to a "Node", it references the C level struct in the Postgres parse tree. In the libpg_query JSON format this is represented as a JSON object, and in the libpg_query Protobuf format this is represented as a message.
 
 * 🆕 V3 Fingerprints are represented as a 64 bit (8 byte) integer, commonly shown as a 16 character hex value when displayed
-* 🆕 V3 Fingerprints are based on the [xxHash XX3 64-bit hash function](https://github.com/Cyan4973/xxHash), with the number `3` provided as a seed
+* 🆕 V3 Fingerprints are based on the [xxHash XXH3 64-bit hash function](https://github.com/Cyan4973/xxHash), with the number `3` provided as a seed
 * Nodes in the parse tree are traversed top-down
 * 🆕 Ignore any nodes more than 100 nodes deep (start counting depth with 0 at the top level, incrementing by 1 when going into a child node through a field - subsequent fields on a node do not increment the depth counter, nor do other nodes at the same level, e.g. in a list - if depth >= 100, ignore that node and any child nodes)
 * All nodes in a multi-statement AST are processed (so `SELECT 1; SELECT 2;` parsed as one statement will give you one fingerprint)
