@@ -91,9 +91,7 @@ This version retains the `0x01` prefix of version 1 due to it being a minor chan
 
 ## Version 3.0 (based on PostgreSQL 13)
 
-⚠️⚠️ Work in progress, not yet stable ⚠️⚠️
-
-Please note that whilst version 3.0 is inspired by prior versions, the complete (updated) fingerprinting rules are repeated for this version. When implementing based on the new Protobuf parse tree format in libpg_query, take care of field names - they need to match Postgres source, which is represented in the Protobuf descriptor's `json_name` field names - the Protobuf field names themselves are often subtly different in terms of capitalization.
+**Note:** Please note that whilst version 3.0 is inspired by prior versions, the complete (updated) fingerprinting rules are repeated for this version. When implementing based on the new Protobuf parse tree format in libpg_query, take care of field names - they need to match Postgres source, which is represented in the Protobuf descriptor's `json_name` field names - the Protobuf field names themselves are often subtly different in terms of capitalization.
 
 When the text below refers to a "Node", it references the C level struct in the Postgres parse tree. In the libpg_query JSON format this is represented as a JSON object, and in the libpg_query Protobuf format this is represented as a message.
 
