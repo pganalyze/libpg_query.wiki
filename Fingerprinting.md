@@ -152,3 +152,13 @@ When the text below refers to a "Node", it references the C level struct in the 
     * `ClosePortalStmt.portalname`
     * `RawStmt.stmt_len`
     * `RawStmt.stmt_location`
+
+## Version 3.1 (based on PostgreSQL 13)
+
+* Same fingerprinting rules as 3.0, but in addition:
+* Consider lists that have a single NIL element as being present for determining whether the parent field should be included in the fingerprint. In particular, this matters for fingerprinting "SELECT DISTINCT" without columns specified.
+* **Attributes to be ignored:**
+  - CreateFunctionStmt.options (and thus the function definition itself)
+  - FunctionParameter.name (a function is deemed unique based on the function names and parameter types, not the parameter names)
+  - DoStmt.args (this effectively groups all DO statements together, avoiding bloating query tracking with anonymous blocks that'd all be considered unique)
+  - ListenStmt.conditionname, UnlistenStmt.conditionname and NotifyStmt.conditionname (this effectively groups all LISTEN, UNLISTEN and NOTIFY statements together - since channels are often made unique to notify about different per-session channel names, this can easily bloat query tracking)
